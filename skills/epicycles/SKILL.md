@@ -1,10 +1,8 @@
 ---
 name: epicycles
 description: >-
-  Audit a diff, review loop, or existing code for piled-on patches and
-  overcomplicated state, and replace them with a simpler root design. Use when
-  findings keep piling up in one area, after a rough review loop, or when
-  sweeping a codebase for accumulated complexity.
+  Use when the user says "epicycles", asks to simplify piled-on complexity, or
+  after a sol-loop hits its budget.
 ---
 
 # Epicycles

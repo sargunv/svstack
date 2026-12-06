@@ -22,9 +22,9 @@ GOOD
 
 > ✅ perf(server): cut websocket frame size by 70%+ with gzipping
 
-Write a short description for a reviewer who will read the diff. Say what the
-diff, its doc comments, and CI can't. Do not lead with an implementation
-inventory:
+Open the description with a simple explanation of the problem based on the
+user's original prompt, then briefly explain the solution. Do not lead with an
+implementation inventory:
 
 BAD
 

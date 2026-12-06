@@ -75,7 +75,8 @@ reproduction, a screenshot. Use the most direct proof the change allows:
   before the fix and passes after is valid proof; delete it before committing
   unless it clears the repo's testing bar (or, if the repo has none, guards a
   realistic user-facing regression that types, lint, and existing tests miss).
-  Note non-CI checks in the PR description when they add information.
+  Record ephemeral proof in the PR Verification note (`Tests kept: none` is
+  fine).
 - For UI and runtime behavior, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Attach screenshots to the
   PR when they help and you have a way to upload them.
@@ -89,9 +90,8 @@ Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
 - Required checks are green.
-- Review bots have finished (no bot review is still running; a head a bot
-  skipped isn't pending, and never ask a bot for a review such as `@codex
-  review`), and each finding is fixed or dismissed with a written reason.
+- Review bots have finished, and each finding is fixed or dismissed with a
+  written reason.
 - No human review still requests changes.
 - The branch is up to date with the default branch: GitHub reports the PR as
   mergeable and not BEHIND or DIRTY. Don't rebase only because the default

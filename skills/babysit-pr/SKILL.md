@@ -51,7 +51,7 @@ unresolved threads, PR closed), and 2 on bad input.
 - `ready` (default): required checks green, Greptile or Macroscope reviewed the
   head, and no unresolved threads. Use this to babysit.
 - `green`: required checks only. Use it when the repo has no Greptile or
-  Macroscope.
+  Macroscope, or when a bot skips the latest push.
 - `any-change`: exit on the first event.
 
 In Claude Code, run it with the Monitor tool (`timeout_ms: 3600000`), so each
@@ -80,12 +80,12 @@ finding against the source before changing code. Fix real findings and CI
 failures, distinguish repository failures from infrastructure flakes, and reply
 with a written reason when dismissing false positives.
 
-This skill authorizes replies only to review bots such as Codex, Greptile,
-Copilot, and CodeRabbit—never to comments or reviews from real users.
+This skill authorizes replies only to review bots—never to comments or reviews
+from real users.
 
 "Review bots have finished" means no bot review is still running. Each bot
-decides which pushes need a review, so a head it skipped isn't pending. Never
-ask a bot for a review, such as with `@codex review`.
+decides which pushes need a review, so a head it skipped isn't pending. Don't
+ask a bot for a review (such as `@codex review`) unless the user asks.
 
 If the repo has `.macroscope/check-run-agents/*.md`, read those rules before you
 reply to a Macroscope finding. Its findings cite them.

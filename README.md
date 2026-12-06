@@ -1,8 +1,8 @@
 # svstack
 
 Personal fork of [t3dotgg/tstack](https://github.com/t3dotgg/tstack) with my
-skill overrides baked in directly. Works in Claude Code, Codex, and other
-Agent Skills harnesses; uses [T3 Code](https://github.com/pingdotgg/t3code)
+skill overrides baked in directly. Works in Claude Code, Codex, Antigravity,
+and other Agent Skills harnesses; uses [T3 Code](https://github.com/pingdotgg/t3code)
 features when available and falls back to native tools otherwise.
 
 ## Skills
@@ -33,8 +33,9 @@ Some skills call others. Install the ones they need too:
 
 ```bash
 git clone https://github.com/sargunv/svstack
-cp -R svstack/skills/* ~/.claude/skills/   # Claude Code
-cp -R svstack/skills/* ~/.codex/skills/    # Codex
+cp -R svstack/skills/* ~/.claude/skills/         # Claude Code
+cp -R svstack/skills/* ~/.codex/skills/          # Codex
+cp -R svstack/skills/* ~/.gemini/config/skills/  # Antigravity
 ```
 
 ## Requirements
