@@ -13,10 +13,11 @@ Read the source PR, branch, or thread, including review findings and the user's
 later corrections. Resolve the handoff to the actual code and current head,
 and account for uncommitted work. Treat the handoff as context, not proof.
 
-For a replacement PR, import the original commits onto a new branch and add
-your fixes separately. Honor an explicitly requested in-place or stacked
-continuation instead. Do not overwrite unrelated work or change the original
-PR without authorization.
+When taking over a PR you can push to, push your commits to its branch instead
+of filing a replacement, unless the takeover changes the PR's direction or the
+user asked for a replacement. When filing a replacement PR (because you cannot
+push to the branch or the direction changed), import the original commits onto
+a new branch and add your fixes separately. Do not overwrite unrelated work.
 
 Preserve Git authorship and existing co-author trailers. Credit the original
 contributors in the PR description and link the original PR when there is one.

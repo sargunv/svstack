@@ -49,8 +49,8 @@ one appears.
 2. **Prove it.** Get proof for every change you made. See "Proof".
 3. **Get feedback.** Use the `sol-loop` skill to verify changes.
 4. **File the PR** with the `file-pr` skill. Rebase onto the latest default
-   branch first. Include a brief Verification note showing how you proved the
-   change (`Tests kept: none` is fine when no permanent test cleared the bar).
+   branch first if needed. Include checks CI doesn't run in the description
+   when they say something (leave out reruns of CI's suites).
 5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
 6. **Merge** when the merge gate passes.
@@ -93,8 +93,9 @@ Full confidence means all of these are true on the latest commit:
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason.
 - No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it as
-  mergeable.
+- The branch is up to date with the default branch: GitHub reports the PR as
+  mergeable and not BEHIND or DIRTY. Don't rebase only because the default
+  branch moved or touched the PR's files, since each rebase reruns CI.
 
 Merge with the method the repo uses. Check the allowed methods and recent merged
 PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
