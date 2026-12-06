@@ -1,9 +1,9 @@
-# tstack
+# svstack
 
-The agent skills I use every day, cleaned up so anyone can use them. They work
-in Claude Code and Codex. Some use [T3 Code](https://github.com/pingdotgg/t3code)
-features when they are available and fall back to native tools when they are
-not.
+Personal fork of [t3dotgg/tstack](https://github.com/t3dotgg/tstack) with my
+skill overrides baked in directly. Works in Claude Code, Codex, and other
+Agent Skills harnesses; uses [T3 Code](https://github.com/pingdotgg/t3code)
+features when available and falls back to native tools otherwise.
 
 ## Skills
 
@@ -13,6 +13,7 @@ not.
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
 | `council` | "council" | Gets review from three models from different providers, and loops until they agree. |
 | `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
+| `epicycles` | "epicycles" | Audits a diff, review loop, or existing code for piled-on patches and replaces them with a simpler root design. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
@@ -24,15 +25,16 @@ Some skills call others. Install the ones they need too:
 
 - `full-send` uses `sol-loop`, `file-pr`, and `babysit-pr`.
 - `full-stop` uses `full-send`.
+- `sol-loop` uses `epicycles`.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
 - `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
 
 ## Install
 
 ```bash
-git clone https://github.com/t3dotgg/tstack
-cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
-cp -R tstack/skills/* ~/.codex/skills/    # Codex
+git clone https://github.com/sargunv/svstack
+cp -R svstack/skills/* ~/.claude/skills/   # Claude Code
+cp -R svstack/skills/* ~/.codex/skills/    # Codex
 ```
 
 ## Requirements

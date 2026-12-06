@@ -9,9 +9,10 @@ Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
 contents match the goal.
 
-PR titles usually become commit messages, so follow the repository's title
-conventions. Look at recently merged PRs and Git history for examples. Prefer a
-concise, human-readable title that explains why the change matters:
+PR titles usually become commit messages, so use Conventional Commits unless
+the repository has its own style. Look at recently merged PRs and Git history
+for examples. Prefer a concise, human-readable title that explains why the
+change matters:
 
 BAD
 
@@ -21,9 +22,9 @@ GOOD
 
 > ✅ perf(server): cut websocket frame size by 70%+ with gzipping
 
-Open the description with a simple explanation of the problem based on the
-user's original prompt, then briefly explain the solution. Do not lead with an
-implementation inventory:
+Write a short description for a reviewer who will read the diff. Say what the
+diff, its doc comments, and CI can't. Do not lead with an implementation
+inventory:
 
 BAD
 
@@ -33,19 +34,25 @@ GOOD
 
 > ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
 
-Include a brief Verification section stating how you proved the change (repro
-command output, temporary test run before cleanup, scenario run, or
-before/after captures). When no permanent test cleared the repo's bar, write
-`Tests kept: none` and show the proof instead.
+Follow this shape:
 
-End the description with the model name and harness that made the changes, for
-example `Created with <model> in <harness>.` Include subagent models that wrote
-part of the change. Use the human-readable model name reported by the harness,
-runtime info, or model catalog rather than a raw slug. Treat models reported by
-the harness as public by default; do not omit or replace a known model name
-because it is newer than your training cutoff or unfamiliar. Use the harness
-name alone only when the harness does not expose a model identity, and never
-substitute another model's name.
+- Open with the problem and what users can now do, or what maintainers gain.
+- Show one small example of new API, or a bug's trigger with before and after.
+- Add these only when they say something: API changes callers must make,
+  measurements that back a claim or that the project asks for (with a one-line
+  method), and checks CI doesn't run, such as another platform, output diffed
+  against the base, or manual testing. Leave out reruns of CI's suites, checks
+  you couldn't run, and unrequested numbers that show no change.
+- Rewrite both title and description when review changes the scope.
+
+Append this AI disclosure at the end of the description (put any review summary
+from `sol-loop` or `council` right before it):
+
+`*AI-assisted — Tool: <tool>; model: <provider>/<model>*`
+
+Treat models reported by the harness as public by default; do not omit or
+replace a known model name because it is newer than your training cutoff or
+unfamiliar, and never substitute another model's name.
 
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.

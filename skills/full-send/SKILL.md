@@ -49,8 +49,8 @@ one appears.
 2. **Prove it.** Get proof for every change you made. See "Proof".
 3. **Get feedback.** Use the `sol-loop` skill to verify changes.
 4. **File the PR** with the `file-pr` skill. Rebase onto the latest default
-   branch first. Include a brief Verification note showing how you proved the
-   change (`Tests kept: none` is fine when no permanent test cleared the bar).
+   branch first if needed. Include checks CI doesn't run in the description
+   when they say something (leave out reruns of CI's suites).
 5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
 6. **Merge** when the merge gate passes.
@@ -75,8 +75,7 @@ reproduction, a screenshot. Use the most direct proof the change allows:
   before the fix and passes after is valid proof; delete it before committing
   unless it clears the repo's testing bar (or, if the repo has none, guards a
   realistic user-facing regression that types, lint, and existing tests miss).
-  Record ephemeral proof in the PR Verification note (`Tests kept: none` is
-  fine).
+  Note non-CI checks in the PR description when they add information.
 - For UI and runtime behavior, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Attach screenshots to the
   PR when they help and you have a way to upload them.
@@ -90,11 +89,13 @@ Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
 - Required checks are green.
-- Review bots have finished, and each finding is fixed or dismissed with a
-  written reason.
+- Review bots have finished (no bot review is still running; a head a bot
+  skipped isn't pending, and never ask a bot for a review such as `@codex
+  review`), and each finding is fixed or dismissed with a written reason.
 - No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it as
-  mergeable.
+- The branch is up to date with the default branch: GitHub reports the PR as
+  mergeable and not BEHIND or DIRTY. Don't rebase only because the default
+  branch moved or touched the PR's files, since each rebase reruns CI.
 
 Merge with the method the repo uses. Check the allowed methods and recent merged
 PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the

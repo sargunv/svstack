@@ -1,0 +1,4 @@
+interface:
+  display_name: "Epicycles"
+  short_description: "Replace piled-on patches with a simpler root design"
+  default_prompt: "Use $epicycles to check whether we piled up workarounds instead of fixing the root cause, and propose or apply the simpler design."

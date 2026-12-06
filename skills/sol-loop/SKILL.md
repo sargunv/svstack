@@ -9,8 +9,11 @@ This is a workflow for making your code changes more correct before (or
 sometimes after) filing a pull request. tl;dr - use OpenAI's GPT Sol to review
 your code in a loop.
 
-Make the most minimal possible changes to appease the Sol reviewers. Be careful
-of scope creep and don't be scared to push back.
+Fix root causes cleanly, not with minimal local patches to appease Sol.
+Prioritize behaving well in all real cases (unsurprising, useful, performant)
+with simple, idiomatic code—not preserving legacy or hypothetical contracts
+that fight the design. Be careful of scope creep and don't be scared to push
+back.
 
 ## Budget
 
@@ -67,13 +70,14 @@ Round 1 brief (T3 children get no history):
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
 Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks: <results>
 See: git diff <base> [-- <paths>]; git status --short (read untracked).
-Read surrounding code. Find bugs, broken callers, mismatch with intent.
-Skip style unless it hides a bug. Hold to the smallest change. Flag code,
-guards, or low-value/redundant tests the intent does not need (name the fix:
-delete, trim, or fold). Do not ask for permanent tests on rare cases, UI
-polish, or nits; ask for a test only when you name the realistic future
-regression and why existing checks miss it. Other paths, rare cases, small
-perf, extra compat: nits.
+Read surrounding code. Find bugs, broken callers, mismatch with intent, and
+overcomplicated state or rollback plumbing. Prefer the simpler root design over
+defensive patches around a weak contract. Skip style unless it hides a bug.
+Hold to the smallest clean change. Flag code, guards, or low-value/redundant
+tests the intent does not need (name the fix: delete, trim, or fold). Do not
+ask for permanent tests on rare cases, UI polish, or nits; ask for a test only
+when you name the realistic future regression and why existing checks miss it.
+Other paths, rare cases, small perf, extra compat: nits.
 blocker = intended case wrong. should = real bug callers will hit, in intent. nit = rest.
 Reply:
 VERDICT: APPROVE or CHANGES
@@ -86,11 +90,15 @@ Check each finding and severity yourself. Another path, rare case, small
 cost, or a bare "add a test" ask that does not clear the repo's testing bar
 is a nit, whatever label it came with.
 
-- Agree: smallest fix. Prefer delete or narrow over new lock, cache,
-  helper, or option. Fix the case that happened and prove the fix (repro,
-  throwaway test, or runtime check). Commit a permanent test only if it
-  clears the repo's testing bar; delete throwaway repro tests after
-  verifying. Never add tests to satisfy a nit or optional suggestion.
+- Agree: fix the root cause with the simplest clean design. Prefer deleting or
+  narrowing state over adding a lock, cache, flag, helper, or rollback path. If
+  a second finding hits code you added for an earlier finding, or a fix needs
+  provisional state or rollback plumbing to keep two sources of truth in sync,
+  stop patching locally—use `epicycles` to step back, question the contract,
+  and replace the knot with the simpler model. Prove the fix (repro, throwaway
+  test, or runtime check). Commit a permanent test only if it clears the repo's
+  testing bar; delete throwaway repro tests after verifying. Never add tests to
+  satisfy a nit or optional suggestion.
 - Disagree: say why, with evidence (file:line, test, output).
 - Out of scope or nit: decline in one line. List as follow-up.
 
@@ -114,8 +122,8 @@ or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end is not approval.
 
 Do not push during the loop. Push after agreement only if the user asked
-to push, ship, or update the PR. If you push to a PR, add above the model
-blurb:
+to push, ship, or update the PR. If you push to a PR, add right before the AI
+disclosure line:
 
 `Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`.
 
