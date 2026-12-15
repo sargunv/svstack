@@ -40,5 +40,10 @@ Write the comment itself in a direct style:
 - Distinguish verified facts from judgment.
 
 Preview the final Markdown before posting so quoting and blank lines render as
-shown. After posting, verify that GitHub returned the comment or review URL.
+shown. When embedding files attached with `gh pr comment --attach <path>`
+inline, put the exact same path in `![alt](<path>)` as in `--attach <path>` so
+`gh` rewrites the reference in place instead of leaving a broken link and
+appending a duplicate at the end. After posting, verify that GitHub returned the
+comment or review URL and that any attached image links resolved to
+`user-attachments` URLs.
 Resolve a review thread only after its response was posted successfully.
