@@ -57,6 +57,14 @@ unfamiliar, and never substitute another model's name.
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.
 
+When attaching screenshots or videos with `gh pr create --attach <path>` or
+`gh pr edit --attach <path>`, any inline reference in the body (`![alt](<path>)`)
+must use the exact same path passed to `--attach` (never a bare basename when
+`--attach` takes a directory or absolute path), so `gh` rewrites it in place
+instead of leaving a broken link and appending a duplicate at the end. After
+creating or editing, verify the live body has rewritten `user-attachments` URLs
+with no leftover local paths or duplicates.
+
 Open a real PR rather than a draft so review bots run. If `gh pr create` fails
 because the GraphQL rate limit is used up, open it through REST with
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked
